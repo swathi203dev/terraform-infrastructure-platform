@@ -1,38 +1,366 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Terraform Infrastructure Platform</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #101827;
-            color: white;
-            text-align: center;
-            padding: 80px 20px;
-        }
-        .card {
-            background: #1e293b;
-            padding: 35px;
-            border-radius: 15px;
-            max-width: 650px;
-            margin: auto;
-        }
-        h1 { color: #38bdf8; }
-        .success { color: #4ade80; }
-        a { color: #38bdf8; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>DevOps Control Center</title>
+
+<style>
+:root {
+    --bg: #0b1120;
+    --card: #151f32;
+    --border: #26334a;
+    --blue: #60a5fa;
+    --text: #e5e7eb;
+    --muted: #94a3b8;
+    --green: #4ade80;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+header {
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: bold;
+    color: var(--blue);
+}
+
+.status {
+    background: #123b32;
+    color: var(--green);
+    padding: 9px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+main {
+    max-width: 1150px;
+    margin: auto;
+    padding: 55px 25px;
+}
+
+.hero {
+    margin-bottom: 40px;
+}
+
+.hero h1 {
+    font-size: 40px;
+    margin-bottom: 14px;
+}
+
+.hero h1 span {
+    color: var(--blue);
+}
+
+.hero p {
+    color: var(--muted);
+    line-height: 1.8;
+    max-width: 650px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+    margin-bottom: 45px;
+}
+
+.stat {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.stat h2 {
+    color: var(--blue);
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.stat p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.section-title {
+    font-size: 21px;
+    margin-bottom: 20px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 18px;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 24px;
+    transition: 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    border-color: var(--blue);
+}
+
+.icon {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+    min-height: 45px;
+}
+
+.card a {
+    display: inline-block;
+    margin-top: 18px;
+    color: var(--blue);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.card a:hover {
+    color: var(--green);
+}
+
+.commands {
+    margin-top: 50px;
+}
+
+.command-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 15px;
+}
+
+.command-box p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+code {
+    display: block;
+    background: #080e1b;
+    color: var(--green);
+    padding: 14px;
+    border-radius: 7px;
+    overflow-x: auto;
+    margin-bottom: 12px;
+}
+
+.copy {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 9px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.copy:hover {
+    background: #1d4ed8;
+}
+
+footer {
+    text-align: center;
+    padding: 28px;
+    color: #64748b;
+    border-top: 1px solid var(--border);
+    margin-top: 50px;
+    font-size: 13px;
+}
+
+@media(max-width: 600px) {
+    header {
+        padding: 18px;
+    }
+
+    .logo {
+        font-size: 16px;
+    }
+
+    .hero h1 {
+        font-size: 29px;
+    }
+
+    main {
+        padding: 35px 18px;
+    }
+}
+</style>
 </head>
+
 <body>
-    <div class="card">
-        <h1>Terraform Infrastructure Platform</h1>
-        <h2 class="success">Infrastructure Successfully Deployed!</h2>
-        <p>Frontend: Nginx</p>
-        <p>Backend: HTTP Echo</p>
-        <p>Database: PostgreSQL</p>
-        <p>Infrastructure Management: Terraform</p>
-        <hr>
-        <p>Infrastructure as Code | Docker | Terraform</p>
-        <p><a href="http://localhost:18086">Check Backend</a></p>
+
+<header>
+    <div class="logo">⚡ DEVOPS CONTROL CENTER</div>
+    <div class="status">● LOCAL ENVIRONMENT</div>
+</header>
+
+<main>
+
+<section class="hero">
+    <h1>Your <span>DevOps</span> Workspace</h1>
+    <p>
+        A centralized workspace for infrastructure automation,
+        container management, CI/CD pipelines and monitoring.
+        Access your DevOps tools and frequently used commands.
+    </p>
+</section>
+
+<section class="stats">
+    <div class="stat">
+        <h2>06</h2>
+        <p>DevOps Tools</p>
     </div>
+
+    <div class="stat">
+        <h2>04</h2>
+        <p>Useful Commands</p>
+    </div>
+
+    <div class="stat">
+        <h2>IaC</h2>
+        <p>Terraform Managed</p>
+    </div>
+
+    <div class="stat">
+        <h2>24/7</h2>
+        <p>Workspace Access</p>
+    </div>
+</section>
+
+<h2 class="section-title">Infrastructure & Automation</h2>
+
+<section class="grid">
+
+    <div class="card">
+        <div class="icon">🐳</div>
+        <h3>Docker</h3>
+        <p>Manage containers, images, networks and application environments.</p>
+        <a href="https://docs.docker.com/" target="_blank">Explore Docker ↗</a>
+    </div>
+
+    <div class="card">
+        <div class="icon">☸️</div>
+        <h3>Kubernetes</h3>
+        <p>Container orchestration, deployments, services and scaling.</p>
+        <a href="https://kubernetes.io/docs/" target="_blank">Explore Kubernetes ↗</a>
+    </div>
+
+    <div class="card">
+        <div class="icon">🏗️</div>
+        <h3>Terraform</h3>
+        <p>Provision and manage infrastructure using Infrastructure as Code.</p>
+        <a href="https://developer.hashicorp.com/terraform/docs" target="_blank">Explore Terraform ↗</a>
+    </div>
+
+    <div class="card">
+        <div class="icon">⚙️</div>
+        <h3>Jenkins</h3>
+        <p>Automate builds, testing, continuous integration and deployment.</p>
+        <a href="http://localhost:8083" target="_blank">Open Jenkins ↗</a>
+    </div>
+
+    <div class="card">
+        <div class="icon">📊</div>
+        <h3>Prometheus</h3>
+        <p>Collect and query infrastructure and application metrics.</p>
+        <a href="http://localhost:9090" target="_blank">Open Prometheus ↗</a>
+    </div>
+
+    <div class="card">
+        <div class="icon">📈</div>
+        <h3>Grafana</h3>
+        <p>Visualize system metrics and monitor infrastructure dashboards.</p>
+        <a href="http://localhost:3000" target="_blank">Open Grafana ↗</a>
+    </div>
+
+</section>
+
+<section class="commands">
+
+<h2 class="section-title">Useful DevOps Commands</h2>
+
+<div class="command-box">
+    <p>Check running Docker containers</p>
+    <code>docker ps</code>
+    <button class="copy" onclick="copyCommand(this)">Copy command</button>
+</div>
+
+<div class="command-box">
+    <p>Check Kubernetes cluster nodes</p>
+    <code>kubectl get nodes</code>
+    <button class="copy" onclick="copyCommand(this)">Copy command</button>
+</div>
+
+<div class="command-box">
+    <p>Preview Terraform infrastructure changes</p>
+    <code>terraform plan</code>
+    <button class="copy" onclick="copyCommand(this)">Copy command</button>
+</div>
+
+<div class="command-box">
+    <p>Check Jenkins container logs</p>
+    <code>docker logs jenkins-lts</code>
+    <button class="copy" onclick="copyCommand(this)">Copy command</button>
+</div>
+
+</section>
+
+</main>
+
+<footer>
+    DevOps Control Center | Built with HTML, CSS, JavaScript & Terraform
+</footer>
+
+<script>
+function copyCommand(button) {
+    const command = button.previousElementSibling.innerText;
+
+    navigator.clipboard.writeText(command).then(() => {
+        button.innerText = "Copied!";
+
+        setTimeout(() => {
+            button.innerText = "Copy command";
+        }, 1500);
+    });
+}
+</script>
+
 </body>
 </html>

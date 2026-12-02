@@ -29,6 +29,15 @@ resource "docker_container" "nginx" {
     name = docker_network.application_network.name
   }
 
+  # Mount custom DevOps dashboard website
+
+  mounts {
+    target    = "/usr/share/nginx/html"
+    source    = abspath("${path.module}/frontend")
+    type      = "bind"
+    read_only = true
+  }
+
   labels {
     label = "environment"
     value = "devops-project"
